@@ -18,3 +18,33 @@ Or open `notebooks/main_analysis.ipynb` in Jupyter and run all cells. All CSVs a
 
 ## Example findings
 For the assumed geometry, vertical reactions are approximately 157.5 kN each, condition number approximately 418.77, and the first buckling root is 4.493409457909. Jacobi can hit the iteration cap at the strict relative tolerance 1e-12; SOR with grid-selected omega=1.8 converges more quickly. Degree-13 uniform interpolation exhibits strong end oscillations, while Chebyshev nodes reduce maximum error. See CSV files for actual results and local runtime. Bisection order column is theoretical (bracket width); other order estimates can be unavailable or unstable near round-off. Pole-free g avoids tan poles but does not guarantee Newton converges to the intended root for arbitrary initial guesses.
+## Windows Execution Instructions
+
+The following commands can be used to run the project on Windows with Python 3.11.9.
+
+### Install Dependencies
+
+```powershell
+py -3.11 -m pip install -r requirements.txt
+```
+
+### Run the Numerical Analysis
+
+```powershell
+py -3.11 main.py
+```
+
+### Execute the Jupyter Notebook
+
+```powershell
+py -3.11 -m nbconvert --to notebook --execute notebooks/main_analysis.ipynb --inplace
+```
+
+### View the Results
+
+- The `data/` directory contains numerical results in CSV format.
+- The `figures/` directory contains six scientific figures and an interactive Bokeh dashboard.
+- Open `figures/dashboard.html` in a web browser to explore the interactive visualization.
+- The `report/` directory contains the project report.
+
+These instructions support reproducibility of the numerical experiments on Windows.
